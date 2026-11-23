@@ -30,26 +30,40 @@
     "benchmark:all:capacity": "cross-env NODE_ENV=benchmark node benchmark/scripts/run-all.js --skip-seed --full-load"
   },
   "dependencies": {
-    "axios": "^1.7.9",
-    "bcrypt": "^5.1.1",
+    "axios": "^1.21.1",
+    "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
-    "express": "^4.21.2",
+    "express": "^4.22.3",
     "jsonwebtoken": "^9.0.2",
-    "morgan": "^1.10.0",
-    "mysql2": "^3.12.0",
+    "morgan": "^1.12.1",
+    "mysql2": "^3.24.6",
     "sequelize": "^6.37.5",
     "swagger-ui-express": "^5.0.1",
     "umzug": "^2.3.0",
-    "uuid": "^11.0.5"
+    "uuid": "^11.1.1"
   },
   "devDependencies": {
     "cross-env": "^7.0.3",
     "jest": "^29.7.0",
-    "nodemon": "^3.1.9",
-    "sequelize-cli": "^6.6.2",
+    "nodemon": "^3.1.14",
+    "sequelize-cli": "^6.6.5",
     "supertest": "^7.0.0",
     "swagger-parser": "^10.0.3"
+  },
+  "overrides": {
+    "body-parser": ">=1.20.9",
+    "proxy-addr": ">=2.0.8",
+    "qs": ">=6.17.1",
+    "moment": ">=2.31.0",
+    "brace-expansion": ">=2.1.7",
+    "minimatch": ">=10.2.1",
+    "js-yaml": ">=4.1.1",
+    "follow-redirects": ">=1.16.2",
+    "browserslist": ">=4.28.7",
+    "baseline-browser-mapping": ">=2.11.0",
+    "glob": ">=14.0.2",
+    "uuid": "$uuid"
   }
 }
