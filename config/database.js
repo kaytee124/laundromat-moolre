@@ -9,11 +9,33 @@ function poolConfig() {
   };
 }
 
+function isLocalHost(host) {
+  return host === 'localhost' || host === '127.0.0.1';
+}
+
+function shouldUseSsl(host) {
+  const flag = String(process.env.DB_SSL || '').toLowerCase();
+  if (flag === 'true') return true;
+  if (flag === 'false') return false;
+  return !isLocalHost(host);
+}
+
+function dialectOptionsFor(host) {
+  const options = { charset: 'utf8mb4' };
+  if (shouldUseSsl(host)) {
+    options.ssl = {
+      minVersion: 'TLSv1.2',
+      rejectUnauthorized: true,
+    };
+  }
+  return options;
+}
+
+const dbHost = requireEnv('DB_HOST');
+
 const sharedDialect = {
   dialect: 'mysql',
-  dialectOptions: {
-    charset: 'utf8mb4',
-  },
+  dialectOptions: dialectOptionsFor(dbHost),
   logging: false,
 };
 
@@ -27,9 +49,20 @@ const sharedDefine = {
 const dbCredentials = {
   username: requireEnv('DB_USER'),
   password: requireEnv('DB_PASSWORD'),
-  host: requireEnv('DB_HOST'),
+  host: dbHost,
   port: requireEnvInt('DB_PORT'),
 };
+
+const testConfig = {
+  ...dbCredentials,
+  database: requireEnv('DB_NAME_TEST'),
+  dialect: 'mysql',
+  logging: false,
+};
+
+if (String(process.env.DB_SSL || '').toLowerCase() === 'true') {
+  testConfig.dialectOptions = dialectOptionsFor(dbHost);
+}
 
 module.exports = {
   development: {
@@ -39,12 +72,7 @@ module.exports = {
     define: sharedDefine,
     pool: poolConfig(),
   },
-  test: {
-    ...dbCredentials,
-    database: requireEnv('DB_NAME_TEST'),
-    dialect: 'mysql',
-    logging: false,
-  },
+  test: testConfig,
   production: {
     ...dbCredentials,
     database: requireEnv('DB_NAME'),
